@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: ms-bff
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_T9zB7C604
+      client:
+        registration:
+          cognito:
+            client-id: 33npsd1l9ohgeqlbhtjni1iehm
+            client-secret: 1t5vckqn1vg2l4d3pqctqsa3a5foullmcuo16tr1g7ot6kjfdgqc
+            scope:
+              - email
+              - openid
+            redirect-uri: https://d84l1y8p4kdic.cloudfront.net
+        provider:
+          cognito:
+            issuer-uri: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_T9zB7C604
+            user-name-attribute: username
+aws:
+  profile: ${AWS_PROFILE:}
+  cognito:
+    region: us-east-1
+    user-pool-id: us-east-1_T9zB7C604
+    client-id: 33npsd1l9ohgeqlbhtjni1iehm
+    client-secret: 1t5vckqn1vg2l4d3pqctqsa3a5foullmcuo16tr1g7ot6kjfdgqc
+
+apps:
+  ms-ai-engine:
+    base-url: ${AI_ENGINE_BASE_URL:http://localhost:8081}
+  ms-dev-mentor:
+    base-url: ${DEV_MENTOR_BASE_URL:http://localhost:8082}
+
+
